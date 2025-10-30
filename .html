@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personajes de Disney</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo img {
+            height: 50px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            color: #1e3c72;
+            font-weight: 700;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            color: #1e3c72;
+        }
+        
+        .user-info i {
+            font-size: 20px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 60, 114, 0.8), rgba(42, 82, 152, 0.8)), 
+                        url('https://images.unsplash.com/photo-1563089145-599997674d42?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 40px;
+        }
+        
+        .hero h2 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 25px;
+            line-height: 1.6;
+        }
+        
+        /* Search Section */
+        .search-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        .search-box input:focus {
+            border-color: #1e3c72;
+        }
+        
+        .search-box button {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 0 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .search-box button:hover {
+            background: #2a5298;
+            transform: translateY(-2px);
+        }
+        
+        /* Characters Grid */
+        .characters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .character-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .character-image {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            border-bottom: 3px solid #1e3c72;
+        }
+        
+        .character-info {
+            padding: 20px;
+        }
+        
+        .character-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #1e3c72;
+        }
+        
+        .character-info p {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .character-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #888;
+        }
+        
+        /* Load More Button */
+        .load-more {
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .load-more button {
+            background: white;
+            color: #1e3c72;
+            border: 2px solid #1e3c72;
+            border-radius: 50px;
+            padding: 15px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .load-more button:hover {
+            background: #1e3c72;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(30, 60, 114, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 20px;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: #ffcc00;
+            transform: translateY(-3px);
+        }
+        
+        /* Loading Animation */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            font-size: 18px;
+            color: white;
+        }
+        
+        .spinner {
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 5px solid white;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+            
+            .search-box button {
+                padding: 15px;
+            }
+            
+            .characters-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo h1 {
+                font-size: 20px;
+            }
+            
+            .hero h2 {
+                font-size: 28px;
+            }
+            
+            .characters-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Disney_%282023%29.svg/2560px-Disney_%282023%29.svg.png" alt="Disney Logo">
+                    <h1>Personajes de Disney</h1>
+                </div>
+                <div class="user-info">
+                    <i class="fas fa-user"></i>
+                    <span>Explorador Disney</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h2>Descubre el Mundo Mágico de Disney</h2>
+            <p>Explora nuestra colección de personajes icónicos de películas, series y parques temáticos de Disney.</p>
+        </div>
+    </section>
+    
+    <div class="container">
+        <section class="search-section">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Busca tu personaje favorito...">
+                <button id="search-btn">
+                    <i class="fas fa-search"></i> Buscar
+                </button>
+            </div>
+        </section>
+        
+        <section id="characters-container">
+            <div class="characters-grid" id="characters-grid">
+                <!-- Los personajes se cargarán aquí -->
+            </div>
+        </section>
+        
+        <div class="load-more">
+            <button id="load-more-btn">
+                <i class="fas fa-plus-circle"></i> Cargar Más Personajes
+            </button>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>© 2023 Disney y entidades relacionadas. Todos los derechos reservados.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        
+        let currentPage = 1;
+        let currentSearch = '';
+        const charactersGrid = document.getElementById('characters-grid');
+        const searchInput = document.getElementById('search-input');
+        const searchBtn = document.getElementById('search-btn');
+        const loadMoreBtn = document.getElementById('load-more-btn');
+    
+        function showLoading() {
+            charactersGrid.innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Cargando personajes mágicos...</p>
+                </div>
+            `;
+        }
+        async function fetchCharacters(page = 1, search = '') {
+            showLoading();
+            
+            try {
+            
+                let url = "https://api.disneyapi.dev/character?page=${page}&pageSize=12"
+                if (search) {
+                    url +=  `&name=${encodeURIComponent(search)};`
+                }
+                
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                if (page === 1) {
+                    charactersGrid.innerHTML = '';
+                }
+                
+                if (!data.data || data.data.length === 0) {
+                    charactersGrid.innerHTML = `
+                        <div class="loading">
+                            <p>No se encontraron personajes. ¡Intenta con otra búsqueda!</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                data.data.forEach(character => {
+                    const characterCard = document.createElement('div');
+                    characterCard.className = 'character-card';
+                    
+                    const films = character.films && character.films.length > 0 
+                        ? character.films[0] 
+                        : 'Información no disponible';
+                    
+                    const tvShows = character.tvShows && character.tvShows.length > 0 
+                        ? character.tvShows[0] 
+                        : 'No aparece en series';
+                    
+                    characterCard.innerHTML = `
+                        <img src="${character.imageUrl || 'https://via.placeholder.com/280x250/1e3c72/ffffff?text=Imagen+No+Disponible'}" 
+                             alt="${character.name}" 
+                             class="character-image">
+                        <div class="character-info">
+                            <h3>${character.name}</h3>
+                            <p>${films}</p>
+                            <div class="character-meta">
+                                <span><i class="fas fa-film"></i> ${tvShows}</span>
+                                <span><i class="fas fa-heart"></i> ${character._id || 'ID'}</span>
+                            </div>
+                        </div>
+                    `;
+                    
+                    charactersGrid.appendChild(characterCard);
+                });
+                
+                // Actualizar información de paginación
+                currentPage = page;
+                currentSearch = search;
+                
+                // Mostrar u ocultar botón de cargar más
+                if (data.info && data.info.nextPage) {
+                    loadMoreBtn.style.display = 'block';
+                } else {
+                    loadMoreBtn.style.display = 'none';
+                }
+                
+            } catch (error) {
+                console.error('Error al obtener personajes:', error);
+                charactersGrid.innerHTML = `
+                    <div class="loading">
+                        <p>¡Ups! Algo salió mal al cargar los personajes. Intenta nuevamente.</p>
+                    </div>
+                `;
+            }
+        }
+        
+        // Función para cargar más personajes
+        function loadMoreCharacters() {
+            fetchCharacters(currentPage + 1, currentSearch);
+        }
+        
+        // Función para buscar personajes
+        function searchCharacters() {
+            const searchTerm = searchInput.value.trim();
+            fetchCharacters(1, searchTerm);
+        }
+        
+        // Event Listeners
+        searchBtn.addEventListener('click', searchCharacters);
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                searchCharacters();
+            }
+        });
+        loadMoreBtn.addEventListener('click', loadMoreCharacters);
+        
+        // Cargar personajes al iniciar
+        fetchCharacters();
+    </script>
+</body>
+</html>
